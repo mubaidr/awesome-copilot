@@ -5,13 +5,7 @@ license: MIT
 compatibility: 'Cross-platform. Requires Python 3.8+ and git. Run scripts/scan.py from the target project root.'
 metadata:
   version: "1.3"
-  enhancements:
-    - Multi-language manifest detection (25+ languages supported)
-    - CI/CD pipeline detection (10+ platforms)
-    - Container & orchestration detection
-    - Code metrics by language
-    - Security & compliance config detection
-    - Performance testing markers
+  enhancements: 'Multi-language manifests; CI/CD pipelines; containers and orchestration; language metrics; security and compliance configuration; performance testing markers'
 argument-hint: 'Optional: specific area to focus on, e.g. "architecture only", "testing and concerns"'
 ---
 
@@ -53,13 +47,13 @@ If the user supplies a focus area (for example: "architecture only" or "testing 
 
 1. Run the scan script from the target project root:
    ```bash
-   python3 "$SKILL_ROOT/scripts/scan.py" --output docs/codebase/.codebase-scan.txt
+   python3 "$SKILL_ROOT/scripts/scan.py" --output .codebase-scan.txt
    ```
    Where `$SKILL_ROOT` is the absolute path to the skill folder. Works on Windows, macOS, and Linux.
 
    **Quick start:** If you have the path inline:
    ```bash
-   python3 /absolute/path/to/skills/acquire-codebase-knowledge/scripts/scan.py --output docs/codebase/.codebase-scan.txt
+   python3 /absolute/path/to/skills/acquire-codebase-knowledge/scripts/scan.py --output .codebase-scan.txt
    ```
 
 2. Search for `PRD`, `TRD`, `README`, `ROADMAP`, `SPEC`, `DESIGN` files and read them.
@@ -95,6 +89,7 @@ Run this mandatory validation loop before finalizing:
   - Fix the document.
   - Re-run validation.
 4. Repeat until all seven docs pass.
+5. Remove the temporary `.codebase-scan.txt` from the project root after validation so it is not committed with the seven documents.
 
 Then present a summary of all seven documents, list every `[ASK USER]` item as a numbered question, and highlight any Intent vs. Reality divergences from Phase 1.
 
